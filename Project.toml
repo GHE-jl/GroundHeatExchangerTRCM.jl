@@ -1,6 +1,6 @@
 name = "GroundHeatExchangerTRCM"
 uuid = "350637da-6de5-484a-83f1-fb8896cd88f0"
-version = "1.0.1"
+version = "1.0.0"
 authors = ["Gabriel-Dion <dion.gabriel100@gmail.com>"]
 
 [deps]
