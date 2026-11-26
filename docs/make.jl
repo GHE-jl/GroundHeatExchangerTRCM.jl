@@ -1,20 +1,20 @@
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 using Documenter
 
-# Make `using ThermalResistanceCapacitanceModel` available to every doctest in docstrings and pages.
+# Make `using GroundHeatExchangerTRCM` available to every doctest in docstrings and pages.
 DocMeta.setdocmeta!(
-    ThermalResistanceCapacitanceModel,
+    GroundHeatExchangerTRCM,
     :DocTestSetup,
-    :(using ThermalResistanceCapacitanceModel);
+    :(using GroundHeatExchangerTRCM);
     recursive = true,
 )
 
 makedocs(;
-    modules = [ThermalResistanceCapacitanceModel],
+    modules = [GroundHeatExchangerTRCM],
     authors = "Gabriel-Dion <dion.gabriel100@gmail.com>",
-    sitename = "ThermalResistanceCapacitanceModel.jl",
+    sitename = "GroundHeatExchangerTRCM.jl",
     format = Documenter.HTML(;
-        canonical = "https://GHE-jl.github.io/ThermalResistanceCapacitanceModel.jl",
+        canonical = "https://GHE-jl.github.io/GroundHeatExchangerTRCM.jl",
         edit_link = "main",
         assets = String[],
         mathengine = Documenter.KaTeX(),
@@ -38,6 +38,6 @@ makedocs(;
 )
 
 deploydocs(;
-    repo = "github.com/GHE-jl/ThermalResistanceCapacitanceModel.jl",
+    repo = "github.com/GHE-jl/GroundHeatExchangerTRCM.jl",
     devbranch = "main",
 )

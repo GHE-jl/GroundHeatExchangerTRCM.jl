@@ -15,7 +15,7 @@ const _TRCM_SOLVER = Rodas5P(linsolve = KLUFactorization())
 """
     trcm(t, ex, ks, Cs, H, V̇, fluid; D = nothing, casing = nothing, settings = TRCMSettings())
 
-Outlet transfer function of a ground heat exchanger from the quasi-3D thermal resistance and
+Outlet g-function of a ground heat exchanger from the quasi-3D thermal resistance and
 capacity model (TRCM) of Pasquier & Marcotte (2014), solved as a response model: the inlet
 temperature is held at `Tin = Tout + 1` from `t = 0`, so that the outlet temperature is the response
 to a constant heat injection rate `V̇·Cf`, including the fluid transit, the capacities of the fluid,
@@ -27,7 +27,7 @@ soil chain to the far-field radius `rs`.
 - `D = nothing` (default, short term): the layers are coupled by the fluid only, the ground has no
     vertical conduction and is held at its initial temperature at `rs` (20 m). The response is valid
     from seconds to a few months; it levels off once the far field is felt. Joined to a long-term
-    ground model by `outlet_transfer_function` of GroundHeatExchanger.jl.
+    ground model by `outlet_gfunction` of GroundHeatExchanger.jl.
 - `D` given (long term): the ground conducts heat vertically between the layers, with soil layers
     over the buried depth `D` (ground surface held at 0) and below the borehole toe, and `rs`
     defaults to 300 m with 100 soil shells. The response is valid from seconds to decades, at a
@@ -49,7 +49,7 @@ soil chain to the far-field radius `rs`.
         model only)
     - `settings`: Discretization ([`TRCMSettings`](@ref))
 # Output
-    - `g`: Outlet transfer function at `t` [-] (add 1 for the inlet transfer function)
+    - `g`: Outlet g-function at `t` [-] (add 1 for the inlet g-function)
 # Reference
     - Pasquier, P., & Marcotte, D. (2012). Short-term simulation of ground heat exchanger with an
         improved TRCM. Renewable Energy, 46, 92–99. https://doi.org/10.1016/j.renene.2012.03.014

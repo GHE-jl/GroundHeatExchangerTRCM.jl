@@ -1,7 +1,7 @@
 # API reference
 
 ```@index
-Modules = [ThermalResistanceCapacitanceModel]
+Modules = [GroundHeatExchangerTRCM]
 ```
 
 ## Exchangers, fluid and discretization
@@ -17,21 +17,21 @@ FluidProperties
 TRCMSettings
 ```
 
-## Outlet transfer functions
+## Outlet g-functions
 
 ```@docs
 trcm
 trcm_pairs
 ```
 
-`outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid; ...)` is documented with
+`outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid; ...)` is documented with
 [GroundHeatExchanger.jl](https://github.com/GHE-jl/GroundHeatExchanger.jl).
 
 ## Verification tools
 
-Not exported (call them as `ThermalResistanceCapacitanceModel.name`).
+Not exported (call them as `GroundHeatExchangerTRCM.name`).
 
 ```@docs
-ThermalResistanceCapacitanceModel.delta_circuit
-ThermalResistanceCapacitanceModel.transient_resistance
+GroundHeatExchangerTRCM.delta_circuit
+GroundHeatExchangerTRCM.transient_resistance
 ```

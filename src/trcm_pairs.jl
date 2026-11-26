@@ -5,7 +5,7 @@
 # operates under the response-model boundary condition Tin = Tout + 1, the receiver in recirculation
 # (Tin = Tout). The emitter outlet gives the single-borehole response function and the receiver
 # outlet the borehole-to-borehole response function; the block matrix algorithm (Dusseault et al.,
-# 2018) then combines them into the BC-IV g-function of a borefield (`outlet_transfer_function` of
+# 2018) then combines them into the BC-IV g-function of a borefield (`outlet_gfunction` of
 # GroundHeatExchanger.jl, `long = :trcm`).
 #
 # Here the same configuration is built with TRCM columns:
@@ -31,13 +31,13 @@ Rose et al. (2026), with TRCM columns instead of a 3D finite element model. The 
 operates under `Tin = Tout + 1` and a receiver at each distance `d[j]` in recirculation
 (`Tin = Tout`). As in [`trcm`](@ref) with a buried depth `D`, the ground conducts heat vertically
 and includes the buried depth, the ground surface (held at 0) and the ground below the borehole
-toe, so that the responses are valid from seconds to decades; `g_self` is the outlet transfer
-function of `trcm(...; D)`.
+toe, so that the responses are valid from seconds to decades; `g_self` is the outlet
+g-function of `trcm(...; D)`.
 
 The heat flux of the emitter varies along its length and builds up progressively (borehole
 capacities, fluid residence time), the two effects that the finite line source neglects. The
 receivers see the ground temperature of the emitter at their location and redistribute it along
-their length through the circulating fluid. `outlet_transfer_function` of GroundHeatExchanger.jl
+their length through the circulating fluid. `outlet_gfunction` of GroundHeatExchanger.jl
 (`long = :trcm`) combines these responses into the g-function of a borefield.
 # Arguments
     - `t`: Time vector, strictly positive and increasing [s]
@@ -53,8 +53,8 @@ their length through the circulating fluid. `outlet_transfer_function` of Ground
     - `settings`: Discretization ([`TRCMSettings`](@ref); here `ns` defaults to 100 shells and `rs`
         to 300 m, which must exceed the distances `d`)
 # Output
-    - `g_self`: Outlet transfer function of the emitter at `t` [-]
-    - `g_pair`: Outlet transfer function of the receivers at `t` [-] (a vector for a scalar `d`, a
+    - `g_self`: Outlet g-function of the emitter at `t` [-]
+    - `g_pair`: Outlet g-function of the receivers at `t` [-] (a vector for a scalar `d`, a
         `length(t) × length(d)` matrix otherwise)
 # Reference
     - Rose, C., Pasquier, P., Nguyen, A., & Labib, R. (2026). A unified framework for the

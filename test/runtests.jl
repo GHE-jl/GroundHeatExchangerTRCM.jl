@@ -1,9 +1,9 @@
 using Test
 using LinearAlgebra
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 using BoreholeResistance: resistance_coaxial
 
-const TRCM = ThermalResistanceCapacitanceModel
+const TRCM = GroundHeatExchangerTRCM
 const delta_circuit = TRCM.delta_circuit
 
 # Shared physical parameters
@@ -49,7 +49,7 @@ function steady_far_field(sys)
     return u, q / sys.nz
 end
 
-@testset "ThermalResistanceCapacitanceModel.jl" begin
+@testset "GroundHeatExchangerTRCM.jl" begin
 
 @testset "Exchanger construction and validation" begin
     @test single == SingleUTube(0.075, 0.0167, 0.0137, 0.06, 1.5, 2.0e6, 0.4, 1.8e6)

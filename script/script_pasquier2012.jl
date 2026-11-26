@@ -19,8 +19,8 @@ import Pkg; Pkg.activate(@__DIR__)
 
 using CairoMakie
 using Printf
-using ThermalResistanceCapacitanceModel
-using ThermalResistanceCapacitanceModel: delta_circuit, transient_resistance
+using GroundHeatExchangerTRCM
+using GroundHeatExchangerTRCM: delta_circuit, transient_resistance
 
 # Common parameters of scenarios a and e
 ks = 3.0      # Ground thermal conductivity [W/mK]

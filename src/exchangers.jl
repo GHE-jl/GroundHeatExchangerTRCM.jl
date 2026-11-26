@@ -265,7 +265,7 @@ FluidProperties(T::Real, fluid::Symbol = :water; percentage::Real = 100) =
         nbelow = 20)
 
 Discretization of the TRCM networks. The defaults give an accuracy of a few tenths of a percent on
-the outlet transfer function: there is usually no need to change them. Only the fields to change are
+the outlet g-function: there is usually no need to change them. Only the fields to change are
 given, e.g. `TRCMSettings(nz = 25)`; a field left to `nothing` takes the default of the model.
 # Keywords
     - `nz`: Number of depth layers along the borehole (default `max(round(Int, H/4), 50)`)

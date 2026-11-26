@@ -11,9 +11,9 @@ assumptions limit it in the long term:
 
 [`trcm`](@ref) with a buried depth `D` lifts both limitations at a higher cost (see
 [Vertical conduction in the ground](@ref)). The faster alternative joins the TRCM to a long-term
-ground model: the method `outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid; ...)` of
+ground model: the method `outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid; ...)` of
 [GroundHeatExchanger.jl](https://github.com/GHE-jl/GroundHeatExchanger.jl), defined in its package
-extension and available after `using GroundHeatExchanger, ThermalResistanceCapacitanceModel`. With
+extension and available after `using GroundHeatExchanger, GroundHeatExchangerTRCM`. With
 `long = :fls` (default), it uses each model where it is valid. Up to a contact time ``t_c`` it
 returns the TRCM; after ``t_c`` it adds the increase of the borehole wall response of a ground model
 ``g_m`` (keyword `m`), the finite line source `FLSModel(H, D, ks, Cs)` by default:
@@ -26,9 +26,9 @@ The response model injects heat at the constant rate ``\dot V C_f`` from ``t = 0
 borehole capacities are saturated the outlet temperature follows the wall temperature of a
 constant-flux source, shifted by a constant (the effective borehole resistance). That constant
 cancels out of the junction, which is continuous by construction: the same vertical shift that
-`outlet_transfer_function` applies to the short-term ANNs.
+`outlet_gfunction` applies to the short-term ANNs.
 
-With `long = :trcm`, `outlet_transfer_function` returns [`trcm`](@ref) with the buried depth `D`
+With `long = :trcm`, `outlet_gfunction` returns [`trcm`](@ref) with the buried depth `D`
 for a single borehole, and the BC-IV borefield built from [`trcm_pairs`](@ref) for several
 boreholes (see [Borehole-to-borehole responses](@ref)).
 
@@ -55,7 +55,7 @@ Maximum relative error of the hybrid between 1 hour and 50 years:
 - The far-field radius does not matter as long as the far field is not felt at ``t_c`` (with
   ``r_s = 5`` m it is felt before 180 days); it costs almost nothing (log-spaced shells).
 
-The defaults are ``t_c = 7`` days (keyword `tc` of `outlet_transfer_function`), the horizon of the
+The defaults are ``t_c = 7`` days (keyword `tc` of `outlet_gfunction`), the horizon of the
 published short-term ANN of GroundHeatExchangerANN.jl, and ``r_s = 20`` m ([`TRCMSettings`](@ref)).
 
 ## With or without vertical conduction
@@ -74,12 +74,12 @@ indicative: it varies by about a factor 2 between runs).
   through the ground surface and below the toe.
 - The hybrid stays within about half a percent of the reference at the cost of the TRCM up to
   7 days, 20 to 40 times faster.
-- `outlet_transfer_function(...; long = :trcm)` with a single borehole is the reference itself.
+- `outlet_gfunction(...; long = :trcm)` with a single borehole is the reference itself.
 
 ## Borefields
 
 With several boreholes (`xy` with more than one row) and `long = :fls`, the long-term part is the
-field response of `ground_response` of GroundHeatExchanger.jl under the boundary condition `bc`:
+field response of `gfunction` of GroundHeatExchanger.jl under the boundary condition `bc`:
 BC-II by default (the same heat rate and the same mean wall temperature in every borehole), or
 `:I`, `:III` (`nseg` segments per borehole). `bc = :IV` (single U-tube, finite line source) uses
 `bc_IV` of GroundHeatExchanger.jl with the ``R_b`` and ``R_a`` of the Δ-circuit of the TRCM. The

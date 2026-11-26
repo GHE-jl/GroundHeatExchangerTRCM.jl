@@ -18,9 +18,9 @@
 import Pkg; Pkg.activate(@__DIR__)
 
 using CairoMakie
-using GroundHeatExchanger: bc_II, borefield, fls, outlet_transfer_function
+using GroundHeatExchanger: bc_II, borefield, fls, outlet_gfunction
 using Printf
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 
 # Ground, borehole and flow rate
 ks = 2.5                  # Ground thermal conductivity [W/mK]
@@ -93,7 +93,7 @@ display(fig1)
 g_trcm = trcm(t, ex, ks, Cs, H, V̇, fluid;
     settings = TRCMSettings(nz = nz, rs = 300.0, ns = 100))
 # Hybrid TRCM + FLS (contact time 7 days)
-g_hyb = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid; settings = TRCMSettings(nz = nz))
+g_hyb = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid; settings = TRCMSettings(nz = nz))
 
 fig2 = Figure(size = (650, 450))
 ax3 = Axis(fig2[1, 1], xlabel = "Time (yr)", ylabel = "g (-)", xscale = log10,
@@ -108,7 +108,7 @@ display(fig2)
 
 # Figure 3: BC-IV g-function of a 5×5 borefield
 # The BC-II solver (bc_II of GroundHeatExchanger.jl) needs a constant time step: monthly steps over
-# 20 years (outlet_transfer_function with long = :trcm does the same on its own time blocks)
+# 20 years (outlet_gfunction with long = :trcm does the same on its own time blocks)
 tm = yr / 12 .* (1:240)
 xy = borefield(:rectangle, 5, 5, 6.0)
 nb = size(xy, 1)
@@ -140,7 +140,7 @@ g_field_fls = bc_II(response_matrix(fls_pair)) .- 1
 cut_pair(r) = r <= 12.0 + 1e-6 ? trcm_pair(r) : fls_pair(r)
 g_field_cut = bc_II(response_matrix(cut_pair)) .- 1
 # Current hybrid approach: BC-II FLS field shifted onto the TRCM at tc = 7 d
-g_field_hyb = outlet_transfer_function(tm, ex, ks, Cs, H, D, V̇, fluid; xy,
+g_field_hyb = outlet_gfunction(tm, ex, ks, Cs, H, D, V̇, fluid; xy,
     settings = TRCMSettings(nz = nz))
 
 for k in (12, 60, 120, 240)

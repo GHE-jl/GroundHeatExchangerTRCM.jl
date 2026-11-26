@@ -1,4 +1,4 @@
-module ThermalResistanceCapacitanceModel
+module GroundHeatExchangerTRCM
 
 using LinearAlgebra
 using SparseArrays
@@ -29,7 +29,7 @@ include("trcm_pairs.jl")
 export AbstractExchanger, SingleUTube, DoubleUTube, Coaxial, StandingColumn
 export Casing, FluidProperties, TRCMSettings
 
-# Outlet transfer functions
+# Outlet g-functions
 export trcm, trcm_pairs
 
 end

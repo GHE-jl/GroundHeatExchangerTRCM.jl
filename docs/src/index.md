@@ -1,8 +1,8 @@
-# ThermalResistanceCapacitanceModel.jl
+# GroundHeatExchangerTRCM.jl
 
 *Quasi-3D thermal resistance and capacity models (TRCM) of ground heat exchangers, in pure Julia.*
 
-`ThermalResistanceCapacitanceModel.jl` computes the **outlet transfer function** of a ground heat
+`GroundHeatExchangerTRCM.jl` computes the **outlet g-function** of a ground heat
 exchanger: the outlet fluid temperature in response to a constant heat injection, from seconds to
 decades. The TRCM accounts for the transit of the fluid, the thermal capacity of the fluid, the
 pipes and the grout, and the thermal short-circuit between the down-going and up-going fluid along
@@ -12,7 +12,7 @@ It is the borehole layer of the GHE.jl ecosystem:
 [`BoreholeResistance.jl`](https://github.com/GHE-jl/BoreholeResistance.jl) gives the steady-state
 resistances that every cross-section of the TRCM reproduces exactly, and
 [`GroundHeatExchanger.jl`](https://github.com/GHE-jl/GroundHeatExchanger.jl) joins the TRCM to the
-long-term ground models to build the g-functions and transfer functions used for simulation and
+long-term ground models to build the borehole-wall and outlet g-functions used for simulation and
 design.
 
 ![Quasi-3D stack of TRCM layers](assets/stack_single_borehole.svg)
@@ -36,11 +36,11 @@ conduction only).
 | [`trcm`](@ref)`(t, ex, ks, Cs, H, V̇, fluid)` | layers coupled by the fluid only, no vertical conduction in the ground | seconds to months | ~0.1 s |
 | [`trcm`](@ref)`(...; D)` | with vertical conduction in the ground (buried depth `D`) | seconds to decades | 1.5–3 s |
 | [`trcm_pairs`](@ref)`(t, ex, ks, Cs, H, D, V̇, fluid, d)` | single-borehole and borehole-to-borehole responses at the distances `d` (Rose et al., 2026) | seconds to decades | 4–7 s for 5 distances |
-| `outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid)` | TRCM up to 7 days, then a long-term ground model (finite line source by default), any borefield | seconds to decades | ~0.1 s |
-| `outlet_transfer_function(...; long = :trcm)` | `trcm(...; D)`, or for a borefield of single U-tubes the BC-IV response built from `trcm_pairs` | seconds to decades | 1.5–3 s, ~13 s for a 5×5 field |
+| `outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid)` | TRCM up to 7 days, then a long-term ground model (finite line source by default), any borefield | seconds to decades | ~0.1 s |
+| `outlet_gfunction(...; long = :trcm)` | `trcm(...; D)`, or for a borefield of single U-tubes the BC-IV response built from `trcm_pairs` | seconds to decades | 1.5–3 s, ~13 s for a 5×5 field |
 
-Single U-tube of 150 m, warm timings (indicative). `outlet_transfer_function` is a method of
-GroundHeatExchanger.jl, available after `using GroundHeatExchanger, ThermalResistanceCapacitanceModel`.
+Single U-tube of 150 m, warm timings (indicative). `outlet_gfunction` is a method of
+GroundHeatExchanger.jl, available after `using GroundHeatExchanger, GroundHeatExchangerTRCM`.
 The precision of each option is compared in
 [With or without vertical conduction](@ref) and [Borefield (BC-IV) g-function](@ref).
 
@@ -50,13 +50,13 @@ The package is not registered yet. From the `GHE.jl` folder:
 
 ```julia
 using Pkg
-Pkg.develop(path = "ThermalResistanceCapacitanceModel.jl")
+Pkg.develop(path = "GroundHeatExchangerTRCM.jl")
 ```
 
 ## Quick example
 
 ```julia
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 
 ex = SingleUTube(0.075, 0.0167, 0.0137, 0.06, 1.5, 2.0e6, 0.4, 1.8e6)   # rb, ro, ri, s, kg, Cg, kp, Cp
 fluid = FluidProperties(10.0, :water)                                     # water at 10 °C

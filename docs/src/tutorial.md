@@ -1,6 +1,6 @@
 # Tutorial
 
-This tutorial computes the outlet transfer function of a single U-tube, extends it to decades,
+This tutorial computes the outlet g-function of a single U-tube, extends it to decades,
 compares exchanger types and computes borehole-to-borehole responses.
 
 ## 1. Exchanger, ground and fluid
@@ -9,7 +9,7 @@ An exchanger stores its own geometry and materials; the ground, the length and t
 passed to the functions.
 
 ```julia
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 
 ex = SingleUTube(rb = 0.075, ro = 0.0167, ri = 0.0137, s = 0.06,   # radii and shank spacing [m]
                  kg = 1.5, Cg = 2.0e6,                              # grout [W/mK], [J/m³K]
@@ -29,7 +29,7 @@ t = exp10.(range(0, 7; length = 150))   # 1 s to ~4 months
 g = trcm(t, ex, ks, Cs, H, V̇, fluid)
 ```
 
-`g` is the outlet transfer function: the outlet temperature for `Tin − Tout = 1`, i.e. for a
+`g` is the outlet g-function: the outlet temperature for `Tin − Tout = 1`, i.e. for a
 constant heat injection rate `V̇·ρf·cf` [W] from `t = 0`. It stays at zero until the fluid has
 travelled the loop. For a heat injection rate `Q(t)`, the outlet temperature follows by convolution
 with the increments of `Q/(ṁ·cf)` (Pasquier & Marcotte, 2014, Eqs. 19-22), e.g. with
@@ -47,13 +47,13 @@ t = exp10.(range(0, log10(25yr); length = 200))
 g = trcm(t, ex, ks, Cs, H, V̇, fluid; D)
 ```
 
-The faster alternative is the method `outlet_transfer_function` of GroundHeatExchanger.jl, which
+The faster alternative is the method `outlet_gfunction` of GroundHeatExchanger.jl, which
 keeps the TRCM up to 7 days and continues with the increase of the finite line source:
 
 ```julia
 using GroundHeatExchanger
 
-g = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid)
+g = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid)
 ```
 
 The contact time is the keyword `tc` (7 days by default). For a borefield, pass the coordinates
@@ -62,8 +62,8 @@ boundary conditions), and any other ground model, e.g. with groundwater flow:
 
 ```julia
 xy = borefield(:rectangle, 3, 3, 6.0)
-g_field = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid; xy)
-g_gw = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid;
+g_field = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid; xy)
+g_gw = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid;
                                 m = MFLSModel(H, ex.rb, D, ks, Cs, 4.18e6, 1e-7))  # Darcy flux 1e-7 m/s
 ```
 
@@ -95,13 +95,13 @@ The casing is only available without a buried depth.
 g_self, g_pair = trcm_pairs(t, ex, ks, Cs, H, D, V̇, fluid, [3.0, 6.0, 12.0])
 ```
 
-`g_self` is `trcm(t, ex, ks, Cs, H, V̇, fluid; D)` and `g_pair[:, j]` the outlet transfer function
-of the receiver at `d[j]`. `outlet_transfer_function` with `long = :trcm` combines them into the
-outlet transfer function of a borefield connected in parallel, with the same inlet temperature in
+`g_self` is `trcm(t, ex, ks, Cs, H, V̇, fluid; D)` and `g_pair[:, j]` the outlet g-function
+of the receiver at `d[j]`. `outlet_gfunction` with `long = :trcm` combines them into the
+outlet g-function of a borefield connected in parallel, with the same inlet temperature in
 every borehole (BC-IV):
 
 ```julia
-g_field = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid; xy, long = :trcm)
+g_field = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid; xy, long = :trcm)
 ```
 
 ## Scripts
@@ -111,7 +111,7 @@ figures and numbers of this documentation:
 
 | Script | Content |
 |---|---|
-| `script_exchanger_types.jl` | Outlet transfer functions of every exchanger type, TRCM and hybrid TRCM + FLS |
+| `script_exchanger_types.jl` | Outlet g-functions of every exchanger type, TRCM and hybrid TRCM + FLS |
 | `script_pasquier2012.jl` | Transient borehole resistance, scenarios a and e of Pasquier & Marcotte (2012) |
 | `script_contact_time.jl` | Contact time and far-field radius of the hybrid TRCM + FLS, against the TRCM with vertical conduction |
 | `script_rose2026.jl` | Borehole-to-borehole response functions and BC-IV borefield g-function (Rose et al., 2026) |

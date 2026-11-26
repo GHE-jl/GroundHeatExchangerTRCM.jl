@@ -119,7 +119,7 @@ starts at 0, the fluid temperatures are held at 1 from `t = 0` and the far field
     Rb(t) = (1 - Tb(t)) / q(t),
 
 which tends to the steady-state `Rb` of
-[`delta_circuit`](@ref ThermalResistanceCapacitanceModel.delta_circuit) once the capacities of the
+[`delta_circuit`](@ref GroundHeatExchangerTRCM.delta_circuit) once the capacities of the
 borehole are saturated. The departure from that limit at short times measures the thermal capacity
 of the borehole. Not exported.
 # Arguments

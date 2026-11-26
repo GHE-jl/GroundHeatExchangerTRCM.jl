@@ -1,12 +1,12 @@
 # Contact time and far-field radius of the hybrid TRCM + finite line source (FLS).
 #
 # The TRCM of `trcm` (without a buried depth) has no vertical conduction in the ground and holds the
-# ground at its initial temperature at rs; `outlet_transfer_function` of GroundHeatExchanger.jl
+# ground at its initial temperature at rs; `outlet_gfunction` of GroundHeatExchanger.jl
 # therefore switches to the FLS increase after a contact time tc. The reference is `trcm` with a
 # buried depth D: the same TRCM columns with vertical conduction in the ground, the buried depth,
 # the ground surface and the ground below the toe (rs = 300 m), i.e. a model valid from seconds to
 # decades.
-#   Figure 1: outlet transfer function of the reference, of the TRCM alone and of the hybrid
+#   Figure 1: outlet g-function of the reference, of the TRCM alone and of the hybrid
 #   Figure 2: maximum relative error of the hybrid (1 h → 50 yr) vs tc, for several rs
 # A contact time too early misses the borehole capacities, too late the axial effects that the
 # TRCM lacks; from ~3 days on the error is flat (~0.5 %, the vertical discretization of the
@@ -16,9 +16,9 @@
 import Pkg; Pkg.activate(@__DIR__)
 
 using CairoMakie
-using GroundHeatExchanger: outlet_transfer_function
+using GroundHeatExchanger: outlet_gfunction
 using Printf
-using ThermalResistanceCapacitanceModel
+using GroundHeatExchangerTRCM
 
 # Ground, borehole and fluid
 ks = 2.5      # Ground thermal conductivity [W/mK]
@@ -54,9 +54,9 @@ relative(g) = abs.(g .- g_ref) ./ g_ref
 g_trcm = trcm(t, ex, ks, Cs, H, V̇, fluid; settings = TRCMSettings(rs = 500.0, ns = 40))
 
 # Hybrid with the default settings (tc = 7 days, rs = 20 m)
-g_hyb = outlet_transfer_function(t, ex, ks, Cs, H, D, V̇, fluid)
+g_hyb = outlet_gfunction(t, ex, ks, Cs, H, D, V̇, fluid)
 
-println("Outlet transfer function: reference, TRCM alone and hybrid (relative to the reference)")
+println("Outlet g-function: reference, TRCM alone and hybrid (relative to the reference)")
 for (label, y) in (("1 day", day), ("7 days", 7day), ("1 year", yr), ("10 years", 10yr),
     ("50 years", 50yr))
     k = argmin(abs.(t .- y))
@@ -69,7 +69,7 @@ end
 tc = [3600, 6 * 3600, day, 3day, 7day, 21day, 60day, 180day]
 function hybrid_errors(rs)
     ns = ceil(Int, 24 * log(rs / rb) / log(20 / rb))   # Same shell ratio as the default
-    return [α * tc_i / rs^2 > 0.3 ? NaN : 100 * maximum(relative(outlet_transfer_function(t, ex,
+    return [α * tc_i / rs^2 > 0.3 ? NaN : 100 * maximum(relative(outlet_gfunction(t, ex,
         ks, Cs, H, D, V̇, fluid; tc = tc_i, settings = TRCMSettings(rs = rs, ns = ns)))[late])
         for tc_i in tc]
 end
@@ -87,10 +87,10 @@ println("\nHybrid: maximum relative error (1 h → 50 yr) [%]")
 @printf("   %-8s", "rs = 20"); foreach(e -> @printf(" %7.3f", e), err_20); println()
 @printf("   %-8s", "rs = 50"); foreach(e -> @printf(" %7.3f", e), err_50); println()
 
-# Figure 1: outlet transfer functions
+# Figure 1: outlet g-functions
 fig1 = Figure(size = (750, 480))
 ax1 = Axis(fig1[1, 1], xlabel = "Time (s)", ylabel = "g_out (-)", xscale = log10,
-    title = "Outlet transfer function, single U-loop")
+    title = "Outlet g-function, single U-loop")
 lines!(ax1, t, g_ref, linewidth = 3, color = :black, label = "TRCM with vertical conduction")
 lines!(ax1, t, g_trcm, linewidth = 2, color = :steelblue, linestyle = :dash,
     label = "TRCM alone (no vertical conduction)")

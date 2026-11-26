@@ -13,7 +13,7 @@ up to 4.5 % at 6 m.
 
 [`trcm_pairs`](@ref) reproduces this configuration with TRCM columns (single U-tube for now)
 and returns the emitter outlet `g_self`, i.e. [`trcm`](@ref) with a buried depth `D`, and the
-receiver outlets `g_pair`. `outlet_transfer_function` of GroundHeatExchanger.jl (`long = :trcm`,
+receiver outlets `g_pair`. `outlet_gfunction` of GroundHeatExchanger.jl (`long = :trcm`,
 see [Short and long term](@ref)) combines them into the BC-IV g-function of a borefield.
 
 ![Emitter and receiver columns of the pair model](../assets/stack_pair.svg)
@@ -63,7 +63,7 @@ response functions, with ``r_s = 300`` m, ``n_s = 100`` and ``n_z = 25``:
 
 ## Borefield (BC-IV) g-function
 
-`outlet_transfer_function` of GroundHeatExchanger.jl with `long = :trcm` and the coordinates `xy`
+`outlet_gfunction` of GroundHeatExchanger.jl with `long = :trcm` and the coordinates `xy`
 calls [`trcm_pairs`](@ref) for the single-borehole response and one borehole-to-borehole response
 per distinct distance of the field in a single solve, and assembles the
 ``n_t \times n_b \times n_b`` response array: inlet response ``1 + g_\text{self}`` on the diagonal,
@@ -83,7 +83,7 @@ difference of the mixed outlet g-function with respect to TRCM pairs:
 | Hybrid, `long = :fls` (BC-II FLS field shifted at 7 days) | −0.40 % | −0.65 % | −0.35 % | +0.16 % |
 
 Computing time (warm, indicative): about 13 s for the TRCM pairs of the 14 distances
-(`outlet_transfer_function(...; xy, long = :trcm)`, on the monthly time blocks of the superposition),
+(`outlet_gfunction(...; xy, long = :trcm)`, on the monthly time blocks of the superposition),
 against 0.04 s for the hybrid.
 
 Replacing the borehole-to-borehole responses by the FLS beyond a cutoff distance reduces the error

@@ -21,7 +21,7 @@ links:
 
 The soil column below the toe is not included in the short-term model: it only matters once heat
 has diffused below the toe, i.e. at times when the far-field boundary and the missing vertical
-conduction along the borehole matter as well, and which `outlet_transfer_function` of
+conduction along the borehole matter as well, and which `outlet_gfunction` of
 GroundHeatExchanger.jl hands over to the finite line source (see [Short and long term](@ref)).
 With a buried depth `D`, [`trcm`](@ref) has the complete vertical conduction of the ground,
 including the soil below the toe and the ground surface.
@@ -44,7 +44,7 @@ scheme adds some numerical dispersion to the fluid front, reduced by increasing 
 The up-going channels are fed at the toe by their down-going pair (U-turn of each U-tube; bottom
 of the annulus or of the center pipe of a coaxial exchanger or a standing column well).
 
-## Boundary conditions and transfer functions
+## Boundary conditions and g-functions
 
 The response model imposes (Pasquier & Marcotte, 2014, Eqs. 13-16):
 
@@ -56,7 +56,7 @@ The response model imposes (Pasquier & Marcotte, 2014, Eqs. 13-16):
 
 The last condition is applied as the upstream temperature of the down-going channels of the first
 layer, which keeps the system linear and free of penalty resistances. Since the system is linear,
-``\alpha = 1`` and every temperature is directly a transfer function ``g_j = S_j/\alpha`` (Eq. 18):
+``\alpha = 1`` and every temperature is directly a g-function ``g_j = S_j/\alpha`` (Eq. 18):
 ``g_\text{in} = g_\text{out} + 1`` at all times, and ``g_\text{out}`` stays at zero until the fluid
 residence time, as in Fig. 5 of the paper.
 
@@ -90,5 +90,5 @@ casing is not available in this mode.
 The network is a linear system of ordinary differential equations ``\dot u = M u + b`` with a
 constant, very sparse matrix ``M``, whose exact Jacobian is handed to a stiff solver: `Rodas5P` with
 the KLU sparse LU without vertical conduction (a few thousand nodes, about 0.1 s), `FBDF` with the
-KLU sparse LU for the 2D columns. [`trcm`](@ref) returns the outlet transfer function
-``g_\text{out}``; the inlet transfer function is ``g_\text{out} + 1``.
+KLU sparse LU for the 2D columns. [`trcm`](@ref) returns the outlet g-function
+``g_\text{out}``; the inlet g-function is ``g_\text{out} + 1``.

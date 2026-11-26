@@ -29,7 +29,7 @@
   near-instant construction of short-term g-functions. *Applied Thermal Engineering*, 143, 910–921.
   <https://doi.org/10.1016/j.applthermaleng.2018.07.137>
   The ANN surrogate of the quasi-3D model that this package aims to make unnecessary; its 7-day
-  horizon sets the default contact time of `outlet_transfer_function`.
+  horizon sets the default contact time of `outlet_gfunction`.
 
 ## Steady-state resistances
 
@@ -49,7 +49,7 @@
 
 - **Claesson, J., & Javed, S.** (2011). An analytical method to calculate borehole fluid
   temperatures for time-scales from minutes to decades. *ASHRAE Transactions*, 117(2), 279–288.
-  The finite line source joined to the TRCM by `outlet_transfer_function` of
+  The finite line source joined to the TRCM by `outlet_gfunction` of
   GroundHeatExchanger.jl.
 - **Cimmino, M., & Bernier, M.** (2014). A semi-analytical method to generate g-functions for
   geothermal bore fields. *International Journal of Heat and Mass Transfer*, 70, 641–650.

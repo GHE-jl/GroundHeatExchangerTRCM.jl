@@ -25,7 +25,7 @@ adjacent to the fixed far field.
 Whatever its topology, a TRCM must reduce to the steady-state resistances of the borehole (Bauer et
 al., 2011): the borehole resistance ``R_b`` (all fluids at the same temperature) and the internal
 resistance ``R_a`` (thermal short-circuit between the legs). They are computed
-with `BoreholeResistance.jl` ([`delta_circuit`](@ref ThermalResistanceCapacitanceModel.delta_circuit)),
+with `BoreholeResistance.jl` ([`delta_circuit`](@ref GroundHeatExchangerTRCM.delta_circuit)),
 including the convective films for the actual flow rate.
 
 ## U-tubes
