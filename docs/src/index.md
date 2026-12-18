@@ -1,5 +1,7 @@
 # GroundHeatExchangerTRCM.jl
 
+These docs follow the latest release on main.
+
 *Quasi-3D thermal resistance and capacity models (TRCM) of ground heat exchangers, in pure Julia.*
 
 `GroundHeatExchangerTRCM.jl` computes the **outlet g-function** of a ground heat

@@ -40,4 +40,5 @@ makedocs(;
 deploydocs(;
     repo = "github.com/GHE-jl/GroundHeatExchangerTRCM.jl",
     devbranch = "main",
+    versions = nothing,
 )

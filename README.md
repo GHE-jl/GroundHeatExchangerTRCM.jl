@@ -1,7 +1,7 @@
 # GroundHeatExchangerTRCM.jl
 
 [![CI](https://github.com/GHE-jl/GroundHeatExchangerTRCM.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/GHE-jl/GroundHeatExchangerTRCM.jl/actions/workflows/CI.yml)
-[![Docs: dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://GHE-jl.github.io/GroundHeatExchangerTRCM.jl/dev)
+[![Docs](https://img.shields.io/badge/docs-blue.svg)](https://GHE-jl.github.io/GroundHeatExchangerTRCM.jl/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
 A Julia package for the **outlet g-function of ground heat exchangers** with quasi-3D
@@ -37,6 +37,6 @@ g = trcm(t, ex, 2.5, 2.2e6, 150.0, 0.5e-3, fluid)                         # ks, 
 
 ## Documentation
 
-The [documentation](https://GHE-jl.github.io/GroundHeatExchangerTRCM.jl/dev) has the
+The [documentation](https://GHE-jl.github.io/GroundHeatExchangerTRCM.jl/) has the
 choice of function, a tutorial, the modeling theory and the API reference. The `script/` folder
 (own environment, `julia --project=script script/<name>.jl`) reproduces its figures and numbers.
