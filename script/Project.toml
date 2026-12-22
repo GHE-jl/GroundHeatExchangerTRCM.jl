@@ -5,7 +5,6 @@ GroundHeatExchanger = "bd8f68b8-2a15-4d14-8bb6-4cefce65f0ac"
 GroundHeatExchangerTRCM = "350637da-6de5-484a-83f1-fb8896cd88f0"
 
 [sources]
-GroundHeatExchanger = {path = "../../GroundHeatExchanger.jl"}
 GroundHeatExchangerTRCM = {path = ".."}
 
 [compat]
